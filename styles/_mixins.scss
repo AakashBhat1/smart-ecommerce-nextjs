@@ -1,0 +1,30 @@
+$color-purple: #1216a1;
+$color-light-grey: #9b2f2f;
+$color-dark: #ca6d6d;
+$color-red: #e53946;
+$max-width: 1000px;
+
+@mixin centered {
+  width: 100%;
+  max-width: $max-width;
+  margin-left: auto;
+  margin-right: auto;
+
+  @include smallerThanDesktop {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+
+@mixin mobile {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+@mixin smallerThanDesktop {
+  @media (max-width: 1000px) {
+    @content;
+  }
+}
